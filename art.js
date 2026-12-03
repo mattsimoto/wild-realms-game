@@ -1,9 +1,10 @@
 /* Editable original vector illustrations. Each card uses a stable, seeded scene.
    To replace an illustration, set ART_OVERRIDES[cardId] to an SVG/image path. */
-const ART_OVERRIDES={};
+// Painterly reference set. Until a file is installed, the original SVG remains visible.
+const REFERENCE_CARDS=["LW-12","LF-12","LS-9","LG-9","LM-9","LC-3"];
+const ART_OVERRIDES=Object.fromEntries(REFERENCE_CARDS.map(id=>[id,"assets/art/"+id+".webp"]));
 const hashArt=s=>[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261);
 function cardArt(c){
- if(ART_OVERRIDES[c.id])return '<img class="art-image" src="'+ART_OVERRIDES[c.id]+'" alt="'+c.name+'">';
  let seed=hashArt(c.id),r=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  const f=FACTIONS[c.f],sub=c.subject,uid="a"+c.id.replace(/[^a-z0-9]/gi,"")+Math.floor(r()*100000),p=(d,fill,stroke="none",w=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
  const ell=(x,y,rx,ry,fill,stroke="none",w=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
@@ -86,5 +87,7 @@ function cardArt(c){
  s+=figure;
  for(let j=0;j<12;j++){let x=r()*240,y=146+r()*19;s+=p("M"+x+" "+y+" l"+(r()*12-6)+" -"+(3+r()*9),"none",sky,.8);}
  s+='<rect x="2" y="2" width="236" height="161" rx="4" fill="none" stroke="'+f.accent+'" stroke-opacity=".65"/>';
- return '<svg class="art-image" viewBox="0 0 240 165" role="img" aria-label="'+c.name+' illustration" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+ const fallback='<svg class="art-image" viewBox="0 0 240 165" role="img" aria-label="'+c.name+' illustration" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+ if(!ART_OVERRIDES[c.id])return fallback;
+ return '<span class="art-stack">'+fallback+'<img class="art-image painted-art" src="'+ART_OVERRIDES[c.id]+'" alt="'+c.name+' illustration" loading="lazy" decoding="async" onerror="this.remove()"></span>';
 }
