@@ -1,0 +1,2 @@
+# Card artwork
+Store original, licensed replacement illustrations here. Use stable card IDs as filenames, e.g. LM-9.svg. The app ships with original generated vector illustrations via art.js; override them using ART_OVERRIDES. See ../../STYLE_GUIDE.md for art specifications.
