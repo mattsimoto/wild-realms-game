@@ -26,6 +26,8 @@ Choose one of six factions and one of its four leaders. Each player has a 30-car
 | Myths | Legendary power and magical protection | Purple and gold |
 | Monsters | Ambushes and disruption | Charcoal and lime, twilight Americana |
 
+The Art guide tab presents the six reference cards in the new portrait-first layout. See [artwork setup](assets/art/README.md) to install the first painterly asset pack. Missing assets retain their original vector illustrations.
+
 The 128-card library contains 24 leaders, 72 units and 32 effects. The Cards reader in the app provides full rules for individual cards, illustrations and flavor text. The Rules reader explains the match, faction mechanics and keywords.
 
 ## Documentation
@@ -47,4 +49,4 @@ The 128-card library contains 24 leaders, 72 units and 32 effects. The Cards rea
 Run `node tests/smoke.cjs` to check catalog counts, starter deck construction, every illustration, JavaScript syntax and simulated faction matchups.
 
 ## Art and balance status
-This is a playable prototype, not a finished commercial release. All cards have original generated vector illustrations; use the style guide and asset overrides for bespoke final art. The local AI is heuristic, not a remote language model. Two-player is hot-seat, not online multiplayer. Starter deck construction, tie handling, optional targets, resurrection and timing conventions are documented in RULES.md and remain open to human balance testing.
+This is a playable prototype, not a finished commercial release. All cards have original vector fallback illustrations. Version 0.2 establishes a painterly, Gwent-inspired card layout and six faction references; the first painterly files are supplied separately and must be installed in assets/art. Use the style guide and asset overrides for bespoke final art. The local AI is heuristic, not a remote language model. Two-player is hot-seat, not online multiplayer. Starter deck construction, tie handling, optional targets, resurrection and timing conventions are documented in RULES.md and remain open to human balance testing.
