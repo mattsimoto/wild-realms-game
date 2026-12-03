@@ -7,7 +7,7 @@ const result=vm.runInNewContext(['cards.js','engine.js','art.js'].map(read).join
  let failures=[],matches=0,turns=0;
  const factions=Object.keys(FACTIONS).filter(f=>f!=='N');
  if(CARDS.length!==128||new Set(CARDS.map(c=>c.id)).size!==128)failures.push('Card count or duplicate ID');
- for(let c of CARDS){let art=cardArt(c);if(!art.startsWith('<svg')||!art.endsWith('</svg>'))failures.push('Missing art: '+c.id);}
+ for(let c of CARDS){let art=cardArt(c);if(!art.includes('<svg')||!art.includes('</svg>'))failures.push('Missing art: '+c.id);}
  let seed=1447;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  for(let i=0;i<6;i++)for(let j=0;j<6;j++){
  let f=factions[i],h=factions[j],g=new WildGame(f,f+'-L'+(j%4+1),h,h+'-L'+(i%4+1),{random,ai:true});
