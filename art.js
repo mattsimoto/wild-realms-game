@@ -2,7 +2,9 @@
    To replace an illustration, set ART_OVERRIDES[cardId] to an SVG/image path. */
 // Painterly reference set. Until a file is installed, the original SVG remains visible.
 const REFERENCE_CARDS=["LW-12","LF-12","LS-9","LG-9","LM-9","LC-3"];
-const ART_OVERRIDES=Object.fromEntries(REFERENCE_CARDS.map(id=>[id,"assets/art/"+id+".webp"]));
+// Selected artwork package v0.3. Absent files keep the vector fallback.
+const PAINTED_CARD_IDS=["LW-L1","LW-L2","LW-L3","LW-L4","LW-1","LW-2","LW-3","LW-4","LW-5","LW-6","LW-7","LW-8","LW-9","LW-10","LW-11","LW-12","LF-L1","LF-L2","LF-L3","LF-L4","LF-1","LF-2","LF-3","LF-4","LF-5","LF-6","LF-12","LS-L1","LS-L2","LS-L3","LS-L4","LS-2","LS-3","LS-9","LG-L1","LG-L2","LG-2","LG-4","LG-6","LG-9","LM-L1","LM-L2","LM-L3","LM-L4","LM-1","LM-2","LM-6","LM-9","LM-11","LC-L1","LC-L2","LC-L3","LC-L4","LC-1","LC-2","LC-3"];
+const ART_OVERRIDES=Object.fromEntries(PAINTED_CARD_IDS.map(id=>[id,"assets/art/"+id+".webp"]));
 const hashArt=s=>[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261);
 function cardArt(c){
  let seed=hashArt(c.id),r=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
