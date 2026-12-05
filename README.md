@@ -50,3 +50,6 @@ Run `node tests/smoke.cjs` to check catalog counts, starter deck construction, e
 
 ## Art and balance status
 This is a playable prototype, not a finished commercial release. All cards have original vector fallback illustrations. Version 0.2 establishes a painterly, Gwent-inspired card layout and six faction references; the first painterly files are supplied separately and must be installed in assets/art. Use the style guide and asset overrides for bespoke final art. The local AI is heuristic, not a remote language model. Two-player is hot-seat, not online multiplayer. Starter deck construction, tie handling, optional targets, resurrection and timing conventions are documented in RULES.md and remain open to human balance testing.
+
+## v0.3 release candidate
+The app has a Statuses reader with 19 reference cards and live status markers on the battlefield. These are reference aids, not playable cards. The 128-card catalog and engine are unchanged. A separate 56-asset painterly art package is registered, but its binary files must be installed under assets/art before the new art is visible. See [installation](assets/art/README.md) and the [release checklist](RELEASE_CHECKLIST.md). This is not yet the complete illustrated release.
