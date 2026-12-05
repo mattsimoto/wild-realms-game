@@ -1,12 +1,7 @@
 # Card artwork
 
-Store original square WebP illustrations here using permanent IDs from cards.js. The six painterly reference paths are:
+The v0.3 candidate registers 56 original painterly WebP assets in art.js. The assets are supplied separately in wild_realms_v0.3_artwork.zip. Extract into the root of this repository, commit assets/art/*.webp and assets/art/manifest.json. Each filename is the stable card ID. The manifest records source, dimensions and provisional review status. The ZIP contains 22 leader and 34 combat-unit assets, not the full 128-card catalog.
 
-- LW-12.webp — Golden Eagle Tempest Avatar
-- LF-12.webp — Great Moose Colossus
-- LS-9.webp — Ancient Alligator Snapjaw
-- LG-9.webp — Ancient Grovekeeper Cedar
-- LM-9.webp — Arcane Unicorn
-- LC-3.webp — Michigan Dogman Scout
+Missing image files use the existing SVG fallback. Do not assume a registered path means an asset is installed. See [release checklist](../../RELEASE_CHECKLIST.md) for missing cards and review criteria, and [style guide](../../STYLE_GUIDE.md) for art production requirements.
 
-The initial reference images are supplied separately as a repository-ready asset package; place the files in this directory. art.js already registers all six paths and automatically preserves the existing SVG art if an image is missing. For further cards, add the ID and file path to ART_OVERRIDES. See ../../STYLE_GUIDE.md for the art standard.
+Do not modify power, rules or card IDs in an artwork-only change.
